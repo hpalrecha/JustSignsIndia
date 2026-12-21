@@ -16,6 +16,7 @@ export function Navigation() {
     { path: "/blog", label: "Blog" },
     { path: "/downloads", label: "Downloads" },
     { path: "/warranty-claim", label: "Warranty Claim" },
+    { path: "/careers", label: "Careers" },
     { path: "/contact", label: "Contact Us" },
   ];
 
