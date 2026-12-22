@@ -86,20 +86,20 @@ function ApplyForm({ role }: { role: CareerRole }) {
   return (
     <form onSubmit={submit} className="space-y-4 rounded-xl border border-border p-5 shadow-sm" noValidate>
       <div>
-        <label className="mb-1 block text-sm font-semibold" htmlFor="name">Full name</label>
+        <label className="mb-1 block text-sm font-semibold" htmlFor="name">Full name<span className="text-red-600" aria-hidden> *</span></label>
         <input id="name" name="name" className={field} autoComplete="name" required minLength={2} />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold" htmlFor="phone">Phone</label>
+        <label className="mb-1 block text-sm font-semibold" htmlFor="phone">Phone<span className="text-red-600" aria-hidden> *</span></label>
         <input id="phone" name="phone" className={field} autoComplete="tel" inputMode="tel" placeholder="+91 98xxxxxxxx" required />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-semibold" htmlFor="email">Email</label>
+        <label className="mb-1 block text-sm font-semibold" htmlFor="email">Email<span className="text-red-600" aria-hidden> *</span></label>
         <input id="email" name="email" type="email" className={field} autoComplete="email" required />
         <p className="mt-1 text-xs text-muted-foreground">Your interview link is sent here.</p>
       </div>
       <div>
-        <span className="mb-1 block text-sm font-semibold">Resume</span>
+        <span className="mb-1 block text-sm font-semibold">Resume<span className="text-red-600" aria-hidden> *</span></span>
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
