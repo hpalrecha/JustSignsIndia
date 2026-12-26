@@ -1,17 +1,43 @@
 import { Link } from "wouter";
+import { SIDES, enquiryHref, sideMenu, type Side } from "@/lib/site";
 
-/** Compact footer for inner pages (careers). */
+// Shared with the Manufacturing pages, so no 3M wording here.
 export function SiteFooter() {
+  const column = (side: Side) => (
+    <div>
+      <h4>{SIDES[side].label}</h4>
+      <Link href={SIDES[side].path}>Overview</Link>
+      {sideMenu(side).map((p) => <Link key={p.path} href={p.path}>{p.menu}</Link>)}
+      <Link href={enquiryHref(side)}>{SIDES[side].label} enquiry</Link>
+    </div>
+  );
   return (
-    <footer className="mt-16 bg-muted/50 py-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 text-sm text-muted-foreground sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-        <p>© {new Date().getFullYear()} Just Signs India Pvt. Ltd. · Master Distributor of 3M Films across India</p>
-        <div className="flex gap-5">
-          <Link href="/about" className="hover:text-primary">About</Link>
-          <Link href="/careers" className="hover:text-primary">Careers</Link>
-          <Link href="/contact" className="hover:text-primary">Contact</Link>
+    <footer className="js-site js-footer">
+      <div className="js-wrap js-footgrid">
+        <div>
+          <Link href="/" className="js-footerbrand">JUST SIGNS INDIA</Link>
+          <p>
+            Just Signs India Pvt. Ltd.<br />
+            75, 1st Floor, Vanivilas Rd<br />
+            Gandhi Bazaar, Basavanagudi<br />
+            Bengaluru, Karnataka 560004
+          </p>
+          <a href="tel:+918043365954">080 4336 5954</a>
+          <a href="mailto:hp@justsigns.co.in">hp@justsigns.co.in</a>
+        </div>
+        {column("distribution")}
+        {column("manufacturing")}
+        <div>
+          <h4>Company</h4>
+          <Link href="/">Home</Link>
+          <Link href="/about">About us</Link>
+          <Link href="/careers">Careers</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/downloads">Downloads</Link>
         </div>
       </div>
+      <div className="js-wrap js-footbottom">© {new Date().getFullYear()} Just Signs India Pvt. Ltd. All rights reserved.</div>
     </footer>
   );
 }

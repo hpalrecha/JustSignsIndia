@@ -1,21 +1,15 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Btn, Section, SiteLayout } from "@/components/site";
+import { usePageMeta } from "@/lib/site";
 
 export default function NotFound() {
+  usePageMeta("Page not found", "This page could not be found.");
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <SiteLayout>
+      <Section>
+        <h1>Page not found</h1>
+        <p>The page may have moved. Start again from the home page or tell us what you were looking for.</p>
+        <div className="js-actions"><Btn href="/">Go to home</Btn><Btn href="/contact" kind="secondary">Contact us</Btn></div>
+      </Section>
+    </SiteLayout>
   );
 }

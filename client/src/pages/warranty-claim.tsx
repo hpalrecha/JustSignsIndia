@@ -5,8 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Navigation } from "@/components/Navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { PageHero } from "@/components/site";
+import { usePageMeta } from "@/lib/site";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Upload, X, FileText } from "lucide-react";
+import { Upload, X, FileText } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -16,6 +19,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
 export default function WarrantyClaim() {
+  usePageMeta("Warranty Claim", "Submit a warranty claim for 3M films supplied through Just Signs India.");
   const { toast } = useToast();
   const [invoiceFile, setInvoiceFile] = useState<File | null>(null);
   const [justSignsInvoiceFile, setJustSignsInvoiceFile] = useState<File | null>(null);
@@ -215,17 +219,11 @@ export default function WarrantyClaim() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Shield className="w-16 h-16 text-primary mx-auto mb-6" />
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-warranty-hero-title">
-            Warranty Claim
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-warranty-hero-subtitle">
-            Submit your warranty claim for 3M products. We're committed to standing behind our products.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Warranty Claim"
+        body="Submit your warranty claim for 3M products. We're committed to standing behind our products."
+        testId="warranty"
+      />
 
       {/* Form Section */}
       <section className="py-20">
@@ -569,6 +567,7 @@ export default function WarrantyClaim() {
           </Card>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }

@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "NODE_ENV=development tsx server/index-dev.ts",
+    "dev:web": "vite --host 127.0.0.1 --port 5173 --strictPort --open",
     "build": "vite build && esbuild server/index-prod.ts --platform=node --packages=external --bundle --format=esm --loader:.html=text --outfile=dist/index.js",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc",

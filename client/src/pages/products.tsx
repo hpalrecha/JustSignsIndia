@@ -1,13 +1,18 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Navigation } from "@/components/Navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { PageHero } from "@/components/site";
+import { enquiryHref, usePageMeta } from "@/lib/site";
 import { Link } from "wouter";
 import { Palette, Shield, Car, Sun, FileText, Sparkles } from "lucide-react";
 
 export default function Products() {
+  usePageMeta("Products", "3M wrap films, paint protection films and window films distributed across India by Just Signs India.");
   const categories = [
     {
       icon: Palette,
+      id: "wraps",
       title: "3M™ 2080 Wrap Films",
       description: "Premium vinyl wrap films with dual-cast technology in 100+ colors and finishes",
       products: [
@@ -21,6 +26,7 @@ export default function Products() {
     },
     {
       icon: FileText,
+      id: "printed",
       title: "Printed Wraps",
       description: "High-quality printable vinyl for custom graphics and fleet branding",
       products: [
@@ -34,6 +40,7 @@ export default function Products() {
     },
     {
       icon: Car,
+      id: "styling",
       title: "Car Styling & Decals",
       description: "Custom car wraps and graphics for complete vehicle transformation",
       products: [
@@ -47,6 +54,7 @@ export default function Products() {
     },
     {
       icon: Shield,
+      id: "ppf",
       title: "Paint Protection Films (PPF)",
       description: "Crystal-clear films with self-healing technology to protect vehicle paint",
       products: [
@@ -60,6 +68,7 @@ export default function Products() {
     },
     {
       icon: Sun,
+      id: "window",
       title: "Window Films",
       description: "Solar control and privacy films for automotive and architectural applications",
       products: [
@@ -73,6 +82,7 @@ export default function Products() {
     },
     {
       icon: Sparkles,
+      id: "signage",
       title: "Signage Solutions",
       description: "Commercial graphics, fleet branding, and architectural signage",
       products: [
@@ -91,23 +101,18 @@ export default function Products() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-products-hero-title">
-            Our Products
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-products-hero-subtitle">
-            Comprehensive range of premium 3M films and solutions for automotive and architectural applications
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our Products"
+        body="Comprehensive range of premium 3M films and signage materials for automotive and architectural applications"
+        testId="products"
+      />
 
       {/* Products Grid */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-16">
             {categories.map((category, categoryIndex) => (
-              <div key={categoryIndex} data-testid={`category-${categoryIndex}`}>
+              <div key={category.id} id={category.id} className="scroll-mt-28" data-testid={`category-${categoryIndex}`}>
                 <Card className="p-8 md:p-12">
                   <div className="flex items-start gap-6 mb-8">
                     <div className="p-4 bg-primary/10 rounded-lg">
@@ -136,7 +141,7 @@ export default function Products() {
                         <p className="text-sm text-muted-foreground mb-4" data-testid={`text-product-specs-${categoryIndex}-${productIndex}`}>
                           {product.specs}
                         </p>
-                        <Link href="/contact">
+                        <Link href={enquiryHref("distribution", `${category.title}: ${product.name}`)}>
                           <Button variant="outline" size="sm" className="w-full" data-testid={`button-quote-${categoryIndex}-${productIndex}`}>
                             Get Quote
                           </Button>
@@ -161,7 +166,7 @@ export default function Products() {
             Our experts are here to help you find the perfect solution for your needs
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact">
+            <Link href={enquiryHref("distribution", "Full product list")}>
               <Button size="lg" data-testid="button-contact">
                 Contact Our Team
               </Button>
@@ -174,6 +179,7 @@ export default function Products() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }

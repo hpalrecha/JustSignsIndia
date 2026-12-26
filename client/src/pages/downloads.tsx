@@ -1,11 +1,15 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Navigation } from "@/components/Navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { PageHero } from "@/components/site";
+import { usePageMeta } from "@/lib/site";
 import { useQuery } from "@tanstack/react-query";
 import { Download, FileText, Image, File } from "lucide-react";
 import type { MarketingCollateral } from "@shared/schema";
 
 export default function Downloads() {
+  usePageMeta("Downloads", "Brochures, catalogues and marketing materials for the 3M films distributed by Just Signs India.");
   const { data: items, isLoading } = useQuery<MarketingCollateral[]>({
     queryKey: ["/api/marketing-collateral"],
   });
@@ -37,16 +41,11 @@ export default function Downloads() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-downloads-hero-title">
-            Marketing Collateral
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-downloads-hero-subtitle">
-            Download brochures, catalogs, and marketing materials for our premium 3M products
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Marketing Collateral"
+        body="Download brochures, catalogs, and marketing materials for our premium 3M products"
+        testId="downloads"
+      />
 
       {/* Downloads Section */}
       <section className="py-20">
@@ -135,6 +134,7 @@ export default function Downloads() {
           </Button>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }

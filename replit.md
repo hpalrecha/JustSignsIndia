@@ -1,8 +1,8 @@
-# Just Signs India - Master Distributor Website
+# Just Signs India - Building India’s Next-Generation Specialty Films Manufacturing Ecosystem
 
 ## Overview
 
-A modern, responsive website for Just Signs India Pvt. Ltd., the Master Distributor of 3M Wrap Films, PPF, Window Films & Signage Solutions across India. The platform features a public-facing website showcasing products and services, along with an admin dashboard for managing contact submissions and warranty claims.
+A modern, responsive website for Just Signs India Pvt. Ltd. (Building India’s Next-Generation Specialty Films Manufacturing Ecosystem). The platform features a public-facing website showcasing products and services, along with an admin dashboard for managing contact submissions and warranty claims.
 
 **Core Features:**
 - Multi-page informational website (Home, About, Products, Blog, Downloads, Warranty Claim, Contact)

@@ -2,15 +2,17 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Briefcase, Clock, IndianRupee, MapPin } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
+import { CardGrid, Cta, Intro, PageHero, Section } from "@/components/site";
+import { usePageMeta } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteFooter";
 import { experienceLabel, fetchRoles, type CareerRole } from "@/lib/hiring-api";
 
 export default function Careers() {
+  usePageMeta("Careers", "Open roles at Just Signs India in materials development, manufacturing, technical sales and distribution.");
   const [roles, setRoles] = useState<CareerRole[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = "Careers | Just Signs India";
     fetchRoles().then(setRoles).catch((e) => setError(e.message));
   }, []);
 
@@ -18,18 +20,11 @@ export default function Careers() {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <section className="bg-gradient-to-br from-primary/10 via-background to-background py-20">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">Careers at Just Signs India</p>
-          <h1 className="mb-6 font-serif text-5xl font-bold md:text-6xl" data-testid="text-careers-hero-title">
-            Build the brands people see every day
-          </h1>
-          <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
-            3M wrap films, PPF, window films and signage, with partners in 82+ cities. Pick a role, send your resume, and take a short
-            video interview whenever it suits you.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Join our team across distribution and manufacturing"
+        body="Pick a role, send your resume, and take a short video interview whenever it suits you."
+        testId="careers"
+      />
 
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
         <h2 className="mb-6 font-serif text-2xl font-bold">Open roles</h2>
@@ -64,7 +59,8 @@ export default function Careers() {
           ))}
         </ul>
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-3">
+        <h2 className="mb-6 mt-14 font-serif text-2xl font-bold">How it works</h2>
+        <div className="grid gap-8 sm:grid-cols-3">
           {[
             ["Apply", "Send your resume in two minutes. No account needed."],
             ["Interview", "If your profile matches, you get a link to a 15–20 minute video interview with our AI interviewer. Take it when you are ready."],
@@ -78,6 +74,20 @@ export default function Careers() {
           ))}
         </div>
       </section>
+
+      <div className="js-site">
+        <Section soft>
+          <Intro title="Where your expertise can make a difference" body="These are talent areas, not a list of confirmed vacancies." />
+          <CardGrid
+            items={[
+              { title: "Research & development", body: "Polymer science, functional coatings, adhesives and materials characterisation." },
+              { title: "Manufacturing & engineering", body: "Process development, production, quality, maintenance and industrial operations." },
+              { title: "Business & distribution", body: "Technical sales, channel development, customer support and operations." },
+            ]}
+          />
+        </Section>
+        <Cta title="Interested in our journey?" body="Tell us about your experience and area of interest." href="/contact?topic=Careers" label="Careers enquiry" />
+      </div>
       <SiteFooter />
     </div>
   );

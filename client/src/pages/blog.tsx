@@ -1,12 +1,16 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Navigation } from "@/components/Navigation";
+import { SiteFooter } from "@/components/SiteFooter";
+import { PageHero } from "@/components/site";
+import { usePageMeta } from "@/lib/site";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Calendar, ArrowRight } from "lucide-react";
 import type { BlogPost } from "@shared/schema";
 
 export default function Blog() {
+  usePageMeta("Blog", "News, tips and insights about automotive and architectural films from Just Signs India.");
   const { data: posts, isLoading } = useQuery<BlogPost[]>({
     queryKey: ["/api/blog"],
   });
@@ -25,16 +29,11 @@ export default function Blog() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-primary/10 via-background to-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-serif font-bold text-5xl md:text-6xl mb-6" data-testid="text-blog-hero-title">
-            Our Blog
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-blog-hero-subtitle">
-            Stay updated with the latest news, tips, and insights about automotive and architectural films
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our Blog"
+        body="Stay updated with the latest news, tips, and insights about automotive and architectural films"
+        testId="blog"
+      />
 
       {/* Blog Posts Grid */}
       <section className="py-20">
@@ -95,6 +94,7 @@ export default function Blog() {
           )}
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }

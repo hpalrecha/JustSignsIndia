@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Navigation } from "@/components/Navigation";
+import { SiteFooter } from "@/components/SiteFooter";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import { Calendar, ArrowLeft } from "lucide-react";
@@ -131,6 +132,7 @@ export default function BlogPostPage() {
           </Card>
         </div>
       </article>
+      <SiteFooter />
     </div>
   );
 }

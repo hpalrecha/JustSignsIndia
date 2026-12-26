@@ -1,116 +1,73 @@
-import { Link, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logoImage from "@assets/logo.png";
-import { ScrollingTicker } from "./ScrollingTicker";
+import { Link, useLocation } from "wouter";
+import logoImage from "@assets/site/logo.png";
+import { SIDES, enquiryHref, findPage, sideMenu, type Side } from "@/lib/site";
 
+const COMMON = [
+  { path: "/", label: "Home" },
+  { path: "/about", label: "About us" },
+  { path: "/careers", label: "Careers" },
+  { path: "/contact", label: "Contact" },
+];
+
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
+
+/** The switch stays on top of every page; the menu below it follows the side the visitor is on. */
 export function Navigation() {
   const [location] = useLocation();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const page = findPage(location);
+  const side = page?.side;
+  const close = () => setOpen(false);
+  const current = (path: string) => (location === path || (path === "/careers" && location.startsWith("/careers/")) ? "page" : undefined);
 
-  const navItems = [
-    { path: "/", label: "Home" },
-    { path: "/about", label: "About Us" },
-    { path: "/products", label: "Products" },
-    { path: "/blog", label: "Blog" },
-    { path: "/downloads", label: "Downloads" },
-    { path: "/warranty-claim", label: "Warranty Claim" },
-    { path: "/careers", label: "Careers" },
-    { path: "/contact", label: "Contact Us" },
-  ];
-
-  const partnerUrl = "https://erp.justsigns.co.in/become-3m-select-partner/new";
+  const commonLinks = (className?: string) =>
+    COMMON.map((c) => (
+      <Link key={c.path} href={c.path} onClick={close} className={className} aria-current={current(c.path)} data-testid={`link-nav-${slug(c.label)}`}>{c.label}</Link>
+    ));
 
   return (
-    <>
-      <ScrollingTicker />
-      <nav className="sticky top-0 z-50 bg-background border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link 
-            href="/" 
-            className="flex items-center hover-elevate px-3 py-2 rounded-md" 
-            data-testid="link-home"
-          >
-            <img 
-              src={logoImage} 
-              alt="Just Signs India" 
-              className="h-12 w-auto"
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Link 
-                key={item.path} 
-                href={item.path}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  location === item.path
-                    ? "text-primary font-semibold"
-                    : "text-foreground hover:text-primary"
-                }`}
-                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {item.label}
-              </Link>
+    <div className="js-headerwrap" data-side={side}>
+      <div className="js-site js-topbar">
+        <div className="js-wrap js-topflex">
+          <nav className="js-switch" aria-label="Choose Distribution or Manufacturing">
+            {(Object.keys(SIDES) as Side[]).map((s) => (
+              <Link key={s} href={SIDES[s].path} onClick={close} aria-current={side === s ? "true" : undefined} data-testid={`link-switch-${s}`}>{SIDES[s].label}</Link>
             ))}
-            <a
-              href={partnerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-md text-sm font-semibold text-primary hover:bg-primary/10 transition-colors"
-              data-testid="link-nav-become-partner"
-            >
-              Become 3M Partner
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            data-testid="button-mobile-menu"
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          </nav>
+          {side && <nav className="js-toplinks" aria-label="Company">{commonLinks()}</nav>}
         </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden pb-4 space-y-1">
-            {navItems.map((item) => (
-              <Link 
-                key={item.path} 
-                href={item.path}
-                className={`block px-4 py-3 rounded-md text-sm font-medium ${
-                  location === item.path
-                    ? "bg-primary/10 text-primary font-semibold"
-                    : "text-foreground hover:bg-accent"
-                }`}
-                onClick={() => setMobileMenuOpen(false)}
-                data-testid={`link-mobile-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <a
-              href={partnerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-3 rounded-md text-sm font-semibold text-primary hover:bg-primary/10"
-              onClick={() => setMobileMenuOpen(false)}
-              data-testid="link-mobile-become-partner"
-            >
-              Become 3M Partner
-            </a>
-          </div>
-        )}
       </div>
-    </nav>
-    </>
+      <header className="js-site js-header">
+        <div className="js-wrap js-nav">
+          <Link href="/" onClick={close} className="js-logo" aria-label="Just Signs India home" data-testid="link-home">
+            <img src={logoImage} alt="Just Signs India" />
+          </Link>
+          <button type="button" className="js-menutoggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)} data-testid="button-mobile-menu">
+            {open ? "Close" : "Menu"}
+          </button>
+          <nav id="site-nav" aria-label={side ? SIDES[side].label : "Main"} className={`js-navlinks${open ? " is-open" : ""}`}>
+            {side ? (
+              <>
+                {sideMenu(side).map((p) => (
+                  <Link key={p.path} href={p.path} onClick={close} aria-current={current(p.path)} data-testid={`link-nav-${slug(p.menu!)}`}>{p.menu}</Link>
+                ))}
+                <span className="js-menuonly">{commonLinks()}</span>
+                <Link
+                  href={enquiryHref(side, page && page.path !== SIDES[side].path && page.path !== "/manufacturing/enquiry" ? page.name : undefined)}
+                  onClick={close}
+                  className="js-btn js-btn-primary"
+                  data-testid="link-nav-enquire"
+                >
+                  Enquire
+                </Link>
+              </>
+            ) : (
+              commonLinks()
+            )}
+          </nav>
+        </div>
+      </header>
+    </div>
   );
 }
